@@ -1,0 +1,224 @@
+{
+  "nav": [
+    [
+      "home",
+      "Home"
+    ],
+    [
+      "about",
+      "About"
+    ],
+    [
+      "services",
+      "Services"
+    ],
+    [
+      "work",
+      "Work"
+    ],
+    [
+      "contact",
+      "Contact"
+    ]
+  ],
+  "tools": [
+    "Microsoft Fabric",
+    "Power BI",
+    "Azure",
+    "OpenAI",
+    "Claude",
+    "Python",
+    "SQL",
+    "Tableau",
+    "React",
+    "Zapier / Make"
+  ],
+  "services": [
+    {
+      "title": "Data Engineering",
+      "text": "Pipelines and databases that keep your data clean and ready.",
+      "chips": [
+        "SQL",
+        "Python",
+        "Fabric"
+      ],
+      "art": "<rect class=\"s\" x=\"30\" y=\"30\" width=\"44\" height=\"36\" rx=\"8\"/><path class=\"l\" d=\"M74 48H136M184 48H246\"/><circle class=\"b\" cx=\"105\" cy=\"48\" r=\"6\"/><rect class=\"a\" x=\"136\" y=\"24\" width=\"48\" height=\"48\" rx=\"12\"/><circle class=\"s\" cx=\"268\" cy=\"48\" r=\"22\"/>"
+    },
+    {
+      "title": "Microsoft Fabric Solutions",
+      "text": "Lakehouses, warehouses and end-to-end data platforms.",
+      "chips": [
+        "Fabric",
+        "OneLake",
+        "Azure"
+      ],
+      "art": "<rect class=\"a\" x=\"80\" y=\"18\" width=\"160\" height=\"16\" rx=\"6\"/><rect class=\"b\" x=\"66\" y=\"40\" width=\"188\" height=\"16\" rx=\"6\"/><rect class=\"s\" x=\"52\" y=\"62\" width=\"216\" height=\"16\" rx=\"6\"/>"
+    },
+    {
+      "title": "Dashboards & Reporting",
+      "text": "Reports in Power BI, Tableau and Excel that update on their own.",
+      "chips": [
+        "Power BI",
+        "Tableau",
+        "Excel"
+      ],
+      "art": "<rect class=\"b\" x=\"80\" y=\"50\" width=\"24\" height=\"30\" rx=\"4\"/><rect class=\"b\" x=\"116\" y=\"34\" width=\"24\" height=\"46\" rx=\"4\"/><rect class=\"a\" x=\"152\" y=\"18\" width=\"24\" height=\"62\" rx=\"4\"/><circle class=\"s\" cx=\"220\" cy=\"48\" r=\"26\"/><path class=\"a\" d=\"M220 48V22A26 26 0 0 1 246 48Z\"/>"
+    },
+    {
+      "title": "AI Chatbots & Assistants",
+      "text": "Support bots and assistants that let you chat with your data.",
+      "chips": [
+        "OpenAI",
+        "Claude",
+        "Azure"
+      ],
+      "art": "<rect class=\"s\" x=\"56\" y=\"18\" width=\"130\" height=\"28\" rx=\"14\"/><rect class=\"a\" x=\"124\" y=\"52\" width=\"140\" height=\"28\" rx=\"14\"/><circle class=\"b\" cx=\"76\" cy=\"32\" r=\"5\"/><circle class=\"b\" cx=\"94\" cy=\"32\" r=\"5\"/>"
+    },
+    {
+      "title": "Business Automation",
+      "text": "Connect your tools and stop typing the same data twice.",
+      "chips": [
+        "Zapier",
+        "Make",
+        "Python"
+      ],
+      "art": "<circle class=\"s\" cx=\"64\" cy=\"48\" r=\"20\"/><path class=\"l\" d=\"M84 48H136M184 48H236\"/><rect class=\"a\" x=\"136\" y=\"24\" width=\"48\" height=\"48\" rx=\"10\"/><circle class=\"s\" cx=\"256\" cy=\"48\" r=\"20\"/><path class=\"l\" d=\"M248 48l6 6 11-12\"/>"
+    },
+    {
+      "title": "Web & App Development",
+      "text": "Custom web apps, portals and mobile apps.",
+      "chips": [
+        "React",
+        "SQL",
+        "Azure"
+      ],
+      "art": "<rect class=\"s\" x=\"70\" y=\"16\" width=\"140\" height=\"64\" rx=\"8\"/><path class=\"l\" d=\"M70 32H210\"/><rect class=\"b\" x=\"84\" y=\"42\" width=\"52\" height=\"26\" rx=\"4\"/><rect class=\"a\" x=\"224\" y=\"28\" width=\"30\" height=\"52\" rx=\"7\"/>"
+    }
+  ],
+  "capabilities": [
+    {
+      "title": "Understand your data",
+      "text": "We learn what you have and what it means."
+    },
+    {
+      "title": "Connect systems",
+      "text": "We bring your tools and sources together."
+    },
+    {
+      "title": "Build models & assistants",
+      "text": "We build AI that answers real questions."
+    },
+    {
+      "title": "Automate actions",
+      "text": "We turn answers into next steps."
+    },
+    {
+      "title": "Monitor & improve",
+      "text": "We watch results and keep tuning."
+    }
+  ],
+  "process": [
+    {
+      "title": "Discover",
+      "when": "Week 1",
+      "text": "We understand your goals and data."
+    },
+    {
+      "title": "Design",
+      "when": "Weeks 1–2",
+      "text": "We plan the architecture and dashboards."
+    },
+    {
+      "title": "Build",
+      "when": "Weeks 2–6",
+      "text": "We develop, test and iterate."
+    },
+    {
+      "title": "Launch & Support",
+      "when": "Go-live and after",
+      "text": "We deploy, train your people and improve."
+    }
+  ],
+  "industries": [
+    {
+      "title": "Retail & E-commerce",
+      "text": "See which products sell and when to restock.",
+      "photo": "shop floor",
+      "image": ""
+    },
+    {
+      "title": "Manufacturing",
+      "text": "Track output, downtime and quality in one place.",
+      "photo": "production line",
+      "image": ""
+    },
+    {
+      "title": "Healthcare",
+      "text": "Cut admin work and plan capacity with clear reports.",
+      "photo": "clinic reception",
+      "image": ""
+    },
+    {
+      "title": "Finance",
+      "text": "Automate reconciliations and reporting.",
+      "photo": "finance team at work",
+      "image": ""
+    },
+    {
+      "title": "Logistics",
+      "text": "Follow shipments and spot delays early.",
+      "photo": "warehouse loading bay",
+      "image": ""
+    },
+    {
+      "title": "Education",
+      "text": "Understand enrolment and student progress.",
+      "photo": "classroom",
+      "image": ""
+    }
+  ],
+  "reasons": [
+    {
+      "title": "Data + AI under one roof",
+      "text": "One partner from raw data to working assistant."
+    },
+    {
+      "title": "Microsoft Fabric & Power BI expertise",
+      "text": "Platforms and reports built on tools your team can run."
+    },
+    {
+      "title": "Transparent, fixed-price projects",
+      "text": "You know the scope and price before we start."
+    },
+    {
+      "title": "You own all code and data",
+      "text": "It is yours to keep, change and move."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does a project take?",
+      "a": "It depends on scope. A typical plan runs about six weeks from discovery to launch. We confirm the timeline before we start."
+    },
+    {
+      "q": "Do you work with small businesses?",
+      "a": "Yes. We can start with one dashboard or one automation and grow from there."
+    },
+    {
+      "q": "Which tools do you use?",
+      "a": "Microsoft Fabric, Power BI, Azure, OpenAI, Claude, Python, SQL, Tableau, React, Zapier and Make. We pick what fits your setup."
+    },
+    {
+      "q": "Is our data secure?",
+      "a": "We agree on access before work begins and use only what the project needs. Your data stays yours."
+    },
+    {
+      "q": "Do you offer ongoing support?",
+      "a": "Yes. After launch we can monitor, fix and improve what we built."
+    },
+    {
+      "q": "How do we get started?",
+      "a": "Book a free call. Tell us the problem, and we will suggest a first step."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+---
+import content from '../data/content.json';
+import SectionHead from './SectionHead.astro';
+---
+<section class="section band">
+  <div class="wrap">
+    <SectionHead eyebrow="AI approach" title="From a question to an action" />
+    <div class="split">
+      <ol class="caps">
+        {content.capabilities.map((c, i) => (
+          <li><span class="num">{String(i + 1).padStart(2, '0')}</span><div><h3>{c.title}</h3><p class="muted">{c.text}</p></div></li>
+        ))}
+      </ol>
+      <div class="flow" role="img" aria-label="Live flow: question, then AI assistant, then data, then answer and chart">
+        <div class="node">Question<small>“How are sales this week?”</small></div><div class="wire"></div>
+        <div class="node hot">AI Assistant<small>Works out what to look up</small></div><div class="wire"></div>
+        <div class="node">Data<small>Your warehouse and apps</small></div><div class="wire"></div>
+        <div class="node">Answer &amp; Chart<small>A short reply you can act on</small></div></div>
+    </div>
+  </div>
+</section>

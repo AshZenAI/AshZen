@@ -1,0 +1,14 @@
+---
+import content from '../data/content.json';
+import SectionHead from './SectionHead.astro';
+---
+<section class="section">
+  <div class="wrap">
+    <SectionHead eyebrow="Why choose us" title="Clear work. No lock-in." />
+    <div class="reasons">
+      {content.reasons.map((r, i) => (
+        <article class="card"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{r.title}</h3><p class="muted">{r.text}</p></article>
+      ))}
+    </div>
+  </div>
+</section>

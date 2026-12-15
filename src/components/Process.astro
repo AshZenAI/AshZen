@@ -1,0 +1,14 @@
+---
+import content from '../data/content.json';
+import SectionHead from './SectionHead.astro';
+---
+<section class="section">
+  <div class="wrap">
+    <SectionHead eyebrow="Process" title="How a project runs" />
+    <ol class="steps">
+      {content.process.map((p, i) => (
+        <li><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{p.title}</h3><p class="when">{p.when}</p><p class="muted">{p.text}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>

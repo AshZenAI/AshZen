@@ -1,0 +1,15 @@
+---
+import { site, contactHref } from '../data/site.js';
+---
+<section class="section" id="contact" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g style="fill:none;stroke:var(--chart-2);stroke-width:1.5;opacity:.3"><path d="M-20 90H90L140 140H170M-20 330H90L150 280H200M1220 80H1110L1060 130H1030M1220 340H1110L1050 290H1000"/></g><g style="fill:var(--chart-2);opacity:.5"><circle cx="170" cy="140" r="7"/><circle cx="200" cy="280" r="7"/><circle cx="1030" cy="130" r="7"/><circle cx="1000" cy="290" r="7"/></g></svg>
+      <h2>Ready to put your data to work?</h2>
+      <div class="btns">
+        <a class="btn btn-light" href={contactHref}>Book a free call</a>
+        {site.email ? <a class="mail" href={`mailto:${site.email}`}>{site.email}</a> : <span>[email]</span>}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { site } from '../data/site.js';
+import { categories } from '../data/services.js';
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
+const sameAs = Object.values(site.social).filter(Boolean);
+const services = categories.flatMap((c) => c.items.map((it) => it.t));
+const keywords = [...new Set([...services, ...categories.map((c) => c.label),
+  'AI development', 'software development', 'data engineering', 'AI agents',
+  'business automation', 'web development', 'mobile app development'])].join(', ');
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}#org`,
+  name: site.name,
+  url: site.url,
+  description,
+  slogan: site.tagline,
+  image: ogImage,
+  areaServed: 'Worldwide',
+  knowsAbout: services,
+  ...(sameAs.length ? { sameAs } : {}),
+  ...(site.email ? { email: site.email } : {}),
+  ...(site.phone ? { telephone: site.phone } : {}),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: categories.map((c) => ({
+      '@type': 'OfferCatalog',
+      name: c.label,
+      itemListElement: c.items.map((it) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: it.t, description: it.d },
+      })),
+    })),
+  },
+};
+const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url };
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#1e3a8a" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo/2f-spark-A-fire-mark.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <script type="application/ld+json" set:html={JSON.stringify(webSite)} />
+    <script is:inline>
+      try { const t = localStorage.getItem('ashzen-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    <script>import '../scripts/effects.js';</script>
+  </body>
+</html>

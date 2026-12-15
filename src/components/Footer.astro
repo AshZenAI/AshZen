@@ -1,0 +1,36 @@
+---
+import content from '../data/content.json';
+import { site } from '../data/site.js';
+const social = Object.entries(site.social).filter(([, url]) => url);
+const legal = Object.entries(site.legal).filter(([, url]) => url);
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="logo" style="color:var(--on-night)"><img src="/assets/logo/2f-spark-A-fire-mark.svg" alt="" class="logo-mark" width="34" height="34" />{site.name}</p>
+        <p class="dim" style="margin:var(--space-4) 0">{site.tagline}</p>
+        <p>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : '[email]'}<br />
+          Phone / WhatsApp: {site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> : '[number]'}</p>
+        <p style="margin-top:var(--space-4);display:flex;gap:var(--space-4)">{social.map(([name, url]) => <a href={url}>{name}</a>)}</p>
+      </div>
+      <div><h4>Services</h4><ul>{content.services.map((s) => <li><a href="#services">{s.title}</a></li>)}</ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      {site.newsletterAction && (
+        <div>
+          <h4>Newsletter</h4>
+          <p class="dim" style="margin-bottom:var(--space-4)">Short, useful notes on data and AI.</p>
+          <form class="news" action={site.newsletterAction} method="post">
+            <input type="email" name="email" required aria-label="Email address" placeholder="Your email" />
+            <button class="btn btn-light" type="submit">Subscribe</button>
+          </form>
+        </div>
+      )}
+    </div>
+    <div class="legal">
+      <span>© 2026 {site.name}. All rights reserved.</span>
+      <span class="dim">Product names and logos are trademarks of their owners.</span>
+      <span style="display:flex;gap:var(--space-4)">{legal.map(([name, url]) => <a href={url}>{name}</a>)}</span>
+    </div>
+  </div>
+</footer>

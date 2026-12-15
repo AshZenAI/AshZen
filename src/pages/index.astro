@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import TechStrip from '../components/TechStrip.astro';
+import Why from '../components/Why.astro';
+import Services from '../components/Services.astro';
+import Work from '../components/Work.astro';
+import Approach from '../components/Approach.astro';
+import Process from '../components/Process.astro';
+import Industries from '../components/Industries.astro';
+import Reasons from '../components/Reasons.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="AshZen — AI, Software & Data Engineering Studio" description="AshZen builds AI agents, chatbots and automation, custom software and SaaS, web and mobile apps, plus data engineering, analytics and AI surveillance — from demo to production.">
+  <Header />
+  <main id="main">
+    <Hero />
+    <TechStrip />
+    <Why />
+    <Services />
+    <Work />
+    <Approach />
+    <Process />
+    <Industries />
+    <Reasons />
+    <Faq />
+    <Cta />
+  </main>
+  <Footer />
+  <a class="btn btn-fill sticky-cta" href="#contact">Start a project</a>
+</Base>

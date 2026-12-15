@@ -1,0 +1,47 @@
+---
+import content from '../data/content.json';
+import { site } from '../data/site.js';
+import { glyphs as G, categories as cats } from '../data/services.js';
+---
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="/assets/logo/2f-spark-A-fire-mark.svg" alt="" class="logo-mark" width="34" height="34" />{site.name}</a>
+    <nav class="nav" aria-label="Main">
+      {content.nav.map(([id, label]) => id === 'services' ? (
+        <div class="navitem">
+          <a href="#services" class="navtrig" aria-haspopup="true">{label}<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="mega">
+            <div class="mega-in">
+              <div class="mega-tabs" role="tablist" aria-label="Service categories">
+                {cats.map((c, ci) => (
+                  <button type="button" role="tab" class:list={['mega-tab', { on: ci === 0 }]} aria-selected={ci === 0 ? 'true' : 'false'}>{c.label}</button>
+                ))}
+              </div>
+              {cats.map((c, ci) => (
+                <div class:list={['mega-grid', { on: ci === 0 }]} role="tabpanel">
+                  {c.items.map((it) => (
+                    <a class="mega-card" href="#services">
+                      <span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={G[it.g]} /></span>
+                      <span class="mt"><b>{it.t}</b><small>{it.s}</small></span>
+                    </a>
+                  ))}
+                </div>
+              ))}
+              <div class="mega-foot">
+                <a class="mega-all" href="#services">View all services <span aria-hidden="true">&rarr;</span></a>
+                <a class="btn btn-fill" href="#contact">Start a project</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <a href={`#${id}`}>{label}</a>
+      ))}
+    </nav>
+    <div class="acts">
+      <button class="tgl" type="button" data-theme-toggle aria-label="Switch theme"><i></i></button>
+      <a class="btn btn-fill" href="#contact">Start a project</a>
+      <details class="menu"><summary aria-label="Menu">&#9776;</summary><div>{content.nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</div></details>
+    </div>
+  </div>
+</header>

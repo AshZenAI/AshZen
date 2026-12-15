@@ -1,0 +1,35 @@
+---
+/* Skills slider — Ayyan Amir's stack. `hot` = trending skills, highlighted. */
+const skills = [
+  { name: 'React', icon: 'react' },
+  { name: 'Next.js', icon: 'nextjs', hot: true },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Tailwind', icon: 'tailwindcss' },
+  { name: 'Python', icon: 'python' },
+  { name: 'Django', icon: 'django' },
+  { name: 'FastAPI', icon: 'fastapi', hot: true },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'pgvector', icon: null, hot: true },
+  { name: 'RAG', icon: null, hot: true },
+  { name: 'LangChain', icon: 'langchain' },
+  { name: 'Docker', icon: 'docker' },
+];
+const items = [...skills.map((s) => ({ ...s, h: false })), ...skills.map((s) => ({ ...s, h: true }))];
+---
+<section class="skills" aria-label="Skills and stack">
+  <div class="strip">
+    <div class="track">
+      {items.map((s) => (
+        <span class="brand" class:list={[{ hot: s.hot }]} aria-hidden={s.h ? 'true' : undefined}>
+          {s.hot && (
+            <svg class="flame" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0a5 5 0 0 1 1-3a1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+            </svg>
+          )}
+          {s.icon && <img src={`/assets/icons/${s.icon}.svg`} alt={s.word ? s.name : ''} class:list={['bmark', { ink: s.ink, word: s.word }]} width="22" height="22" loading="lazy" />}
+          {!s.word && <span>{s.name}</span>}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
