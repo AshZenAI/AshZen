@@ -43,7 +43,10 @@
       "Bash(node ogmake.mjs)",
       "Bash(rm ogmake.mjs)",
       "Bash(awk '{print $5, $9}')",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "WebFetch(domain:coheser.com)",
+      "Bash(node /Users/app/.claude/skills/design-taste-frontend/scripts/shoot.mjs --url dist/index.html --root dist --w 1440 --out shots/home.png --profile .taste-skill/chrome-svc)",
+      "Bash(node -e \"const sharp=require\\('sharp'\\);\\(async\\(\\)=>{const m=await sharp\\('shots/home.png'\\).metadata\\(\\);await sharp\\('shots/home.png'\\).extract\\({left:0,top:Math.round\\(m.height*0.30\\),width:1440,height:520}\\).toFile\\('shots/home_wwd.png'\\);}\\)\\(\\);\")"
     ]
   }
 }

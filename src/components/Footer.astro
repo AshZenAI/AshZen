@@ -1,6 +1,6 @@
 ---
-import content from '../data/content.json';
 import { site } from '../data/site.js';
+import { categories, slugify } from '../data/services.js';
 const social = Object.entries(site.social).filter(([, url]) => url);
 const legal = Object.entries(site.legal).filter(([, url]) => url);
 ---
@@ -14,8 +14,8 @@ const legal = Object.entries(site.legal).filter(([, url]) => url);
           Phone / WhatsApp: {site.phone ? <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a> : '[number]'}</p>
         <p style="margin-top:var(--space-4);display:flex;gap:var(--space-4)">{social.map(([name, url]) => <a href={url}>{name}</a>)}</p>
       </div>
-      <div><h4>Services</h4><ul>{content.services.map((s) => <li><a href="#services">{s.title}</a></li>)}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul>{categories.map((c) => <li><a href={`/services/${slugify(c.items[0].t)}`}>{c.label}</a></li>)}</ul></div>
+      <div><h4>Company</h4><ul><li><a href="/#about">About</a></li><li><a href="/#work">Work</a></li><li><a href="/#contact">Contact</a></li></ul></div>
       {site.newsletterAction && (
         <div>
           <h4>Newsletter</h4>

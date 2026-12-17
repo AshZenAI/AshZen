@@ -219,8 +219,9 @@ function megatabs(mega){
 /* Scroll spy: highlight the nav link for the section currently under the floating bar. */
 function spy(){
   var links={},ids=[];
-  all('.nav>a[href^="#"]').concat(all('.navtrig[href^="#"]')).forEach(function(a){
-    var id=a.getAttribute('href').slice(1);
+  all('.nav>a').concat(all('.navtrig')).forEach(function(a){
+    var href=a.getAttribute('href')||'',h=href.indexOf('#');if(h<0)return;
+    var id=href.slice(h+1);
     if(id&&doc.getElementById(id)&&!links[id]){links[id]=a;ids.push(id);}});
   if(!ids.length)return;
   var cur=null,ticking=false;

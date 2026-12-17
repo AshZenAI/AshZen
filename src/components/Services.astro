@@ -1,5 +1,5 @@
 ---
-import { glyphs, categories } from '../data/services.js';
+import { glyphs, categories, slugify } from '../data/services.js';
 const total = categories.reduce((n, c) => n + c.items.length, 0);
 const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty','Twenty-one','Twenty-two','Twenty-three','Twenty-four'];
 const countWord = words[total] || String(total);
@@ -30,7 +30,7 @@ const pad = (n) => String(n).padStart(2, '0');
             <p class="wwd-desc">{c.desc}</p>
             <div class="wwd-cards">
               {c.items.map((it, ii) => (
-                <article class="wwd-card">
+                <a class="wwd-card" href={`/services/${slugify(it.t)}`}>
                   <div class="wwd-vis">
                     <span class="wwd-cnum">{pad(ii + 1)}</span>
                     <span class="wwd-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={glyphs[it.g]} /></span>
@@ -38,7 +38,7 @@ const pad = (n) => String(n).padStart(2, '0');
                   </div>
                   <h3>{it.t}</h3>
                   <p class="muted">{it.d}</p>
-                </article>
+                </a>
               ))}
             </div>
           </div>

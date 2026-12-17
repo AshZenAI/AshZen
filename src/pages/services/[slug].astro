@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Cta from '../../components/Cta.astro';
+import { glyphs, categories, slugify } from '../../data/services.js';
+
+export function getStaticPaths() {
+  const paths = [];
+  categories.forEach((c) => c.items.forEach((it) => {
+    paths.push({ params: { slug: slugify(it.t) }, props: { item: it, category: c } });
+  }));
+  return paths;
+}
+const { item, category } = Astro.props;
+const related = category.items.filter((x) => x.t !== item.t);
+const check = '<path d="M20 6 9 17l-5-5"/>';
+---
+<Base title={`${item.t} — AshZen`} description={item.d}>
+  <Header />
+  <main id="main" class="svcpage">
+    <section class="section svc-hero">
+      <div class="wrap">
+        <p class="eyebrow"><a href="/#services">Services</a> <span aria-hidden="true">/</span> {category.label}</p>
+        <div class="svc-hero-grid">
+          <div>
+            <h1>{item.t}</h1>
+            <p class="lead">{item.d}</p>
+            <div class="btns">
+              <a class="btn btn-fill" href="/#contact">Book a free call</a>
+              <a class="btn btn-line" href="/#work">See our work</a>
+            </div>
+          </div>
+          <div class="svc-hero-art" aria-hidden="true">
+            <span class="svc-bigico"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs[item.g]} /></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">What's included</p><h2>What you get</h2></div>
+        <ul class="svc-points">
+          {item.points.map((p) => (
+            <li>
+              <span class="svc-check"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" set:html={check} /></span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {related.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="head"><p class="eyebrow">{category.label}</p><h2>Related services</h2></div>
+          <div class="svc-related">
+            {related.map((x) => (
+              <a class="mega-card" href={`/services/${slugify(x.t)}`}>
+                <span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={glyphs[x.g]} /></span>
+                <span class="mt"><b>{x.t}</b><small>{x.s}</small></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <Cta />
+  </main>
+  <Footer />
+  <a class="btn btn-fill sticky-cta" href="/#contact">Start a project</a>
+</Base>

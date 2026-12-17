@@ -23,36 +23,38 @@ export const glyphs = {
   cctv: '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97m1.696-5.627a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3zM2 19h3.76a2 2 0 0 0 1.8-1.1L9 15m-7 6v-4m5-8h.01"/>',
 };
 
+export const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
 export const categories = [
   { label: 'Data & AI', desc: 'The data foundation and intelligence behind every decision — pipelines, analysis and computer vision.', items: [
-    { t: 'Data Engineering', s: 'Pipelines & warehouses', d: 'Clean, reliable pipelines, warehouses and lakehouses your data can trust.', g: 'database' },
-    { t: 'Data Analysis', s: 'Insights & dashboards', d: 'Dashboards and analysis that turn raw data into clear decisions.', g: 'chart-column' },
-    { t: 'AI Surveillance', s: 'Smart video monitoring', d: 'Computer-vision monitoring for people counting, safety and real-time alerts.', g: 'cctv' },
+    { t: 'Data Engineering', s: 'Pipelines & warehouses', d: 'Clean, reliable pipelines, warehouses and lakehouses your data can trust.', g: 'database', points: ['ETL/ELT pipelines on Fabric, Airflow or dbt', 'Warehouses and lakehouses that stay clean and queryable', 'Monitoring and alerts so data never breaks silently'] },
+    { t: 'Data Analysis', s: 'Insights & dashboards', d: 'Dashboards and analysis that turn raw data into clear decisions.', g: 'chart-column', points: ['Dashboards in Power BI, Tableau and Looker', 'Metrics, cohorts and funnels that answer real questions', 'Self-serve reporting your team can actually use'] },
+    { t: 'AI Surveillance', s: 'Smart video monitoring', d: 'Computer-vision monitoring for people counting, safety and real-time alerts.', g: 'cctv', points: ['People counting and occupancy analytics', 'Safety, PPE and zone-intrusion alerts in real time', 'On-prem or cloud inference, privacy-first'] },
   ]},
   { label: 'AI & Automation', desc: 'Agents, chatbots and automation that take real work off your team — connected to the tools you already use.', items: [
-    { t: 'AI Agents Development', s: 'Intelligent AI assistants', d: 'Voice, chat and sales agents that book, qualify and resolve — not just answer.', g: 'bot' },
-    { t: 'AI Automation', s: 'Workflow automation', d: 'n8n, Make and custom pipelines that remove copy-paste work end to end.', g: 'workflow' },
-    { t: 'AI Chatbot Development', s: 'Smart conversational bots', d: 'GPT and Claude bots trained on your docs, site and help desk.', g: 'message-square' },
-    { t: 'WhatsApp Bot Development', s: 'WhatsApp business bots', d: 'WhatsApp bots that reply, book and sell around the clock.', g: 'message-circle' },
+    { t: 'AI Agents Development', s: 'Intelligent AI assistants', d: 'Voice, chat and sales agents that book, qualify and resolve — not just answer.', g: 'bot', points: ['Voice, chat and sales agents that take action', 'Tool use and API calls, not just answers', 'Guardrails, logging and clean human handoff'] },
+    { t: 'AI Automation', s: 'Workflow automation', d: 'n8n, Make and custom pipelines that remove copy-paste work end to end.', g: 'workflow', points: ['n8n, Make and custom pipelines end to end', 'Document, email and data workflows automated', 'Integrations with the tools you already run'] },
+    { t: 'AI Chatbot Development', s: 'Smart conversational bots', d: 'GPT and Claude bots trained on your docs, site and help desk.', g: 'message-square', points: ['RAG bots trained on your docs and site', 'Streamed answers with citations', 'Multi-language and themed to your brand'] },
+    { t: 'WhatsApp Bot Development', s: 'WhatsApp business bots', d: 'WhatsApp bots that reply, book and sell around the clock.', g: 'message-circle', points: ['WhatsApp Business API setup and approval', 'Booking, support and sales flows', 'Broadcasts, templates and CRM sync'] },
   ]},
   { label: 'Software Development', desc: 'Custom software, SaaS and internal tools built to fit how your business actually works.', items: [
-    { t: 'Custom Software', s: 'Enterprise solutions', d: 'Enterprise tools and internal systems built around your workflow.', g: 'code-xml' },
-    { t: 'SaaS Development', s: 'Cloud-based products', d: 'Multi-tenant, subscription-ready products from MVP to scale.', g: 'cloud' },
-    { t: 'CRM Development', s: 'Customer management', d: 'Pipelines, contacts and automation tailored to your sales motion.', g: 'users' },
-    { t: 'eCommerce Development', s: 'Online stores', d: 'Fast, conversion-focused online stores and checkouts.', g: 'shopping-cart' },
-    { t: 'QA & Test Automation', s: 'Automated testing & QA', d: 'Unit, integration and end-to-end tests with CI pipelines that catch bugs early.', g: 'flask-conical' },
+    { t: 'Custom Software', s: 'Enterprise solutions', d: 'Enterprise tools and internal systems built around your workflow.', g: 'code-xml', points: ['Internal tools and line-of-business apps', 'Built around your exact workflow', 'Clean, documented code you fully own'] },
+    { t: 'SaaS Development', s: 'Cloud-based products', d: 'Multi-tenant, subscription-ready products from MVP to scale.', g: 'cloud', points: ['Multi-tenant architecture and auth', 'Subscription billing with Stripe', 'From MVP to scale, with analytics built in'] },
+    { t: 'CRM Development', s: 'Customer management', d: 'Pipelines, contacts and automation tailored to your sales motion.', g: 'users', points: ['Pipelines, contacts and deal stages', 'Automation, reminders and reporting', 'Integrated with email, calendar and billing'] },
+    { t: 'eCommerce Development', s: 'Online stores', d: 'Fast, conversion-focused online stores and checkouts.', g: 'shopping-cart', points: ['Fast storefronts and smooth checkouts', 'Payments, inventory and shipping', 'Headless or platform-based builds'] },
+    { t: 'QA & Test Automation', s: 'Automated testing & QA', d: 'Unit, integration and end-to-end tests with CI pipelines that catch bugs early.', g: 'flask-conical', points: ['Unit, integration and end-to-end tests', 'CI pipelines that block regressions', 'Cypress, Playwright, Vitest and Jest'] },
   ]},
   { label: 'Web Development', desc: 'Fast, modern websites and web apps engineered to scale.', items: [
-    { t: 'MERN Stack', s: 'MongoDB, Express, React, Node', d: 'Full-stack apps on MongoDB, Express, React and Node.', g: 'server' },
-    { t: 'Vue.js Development', s: 'Progressive web apps', d: 'Snappy progressive web apps with a Vue front end.', g: 'component' },
-    { t: 'WordPress Development', s: 'CMS solutions', d: 'Flexible, editable CMS sites your team can run.', g: 'globe' },
+    { t: 'MERN Stack', s: 'MongoDB, Express, React, Node', d: 'Full-stack apps on MongoDB, Express, React and Node.', g: 'server', points: ['MongoDB, Express, React and Node', 'REST and real-time APIs', 'Scalable, componentized front ends'] },
+    { t: 'Vue.js Development', s: 'Progressive web apps', d: 'Snappy progressive web apps with a Vue front end.', g: 'component', points: ['Progressive web apps with Vue 3', 'Composable, maintainable components', 'Fast loads and smooth interactions'] },
+    { t: 'WordPress Development', s: 'CMS solutions', d: 'Flexible, editable CMS sites your team can run.', g: 'globe', points: ['Custom themes and editable blocks', 'Content your team controls', 'Speed, SEO and security hardening'] },
   ]},
   { label: 'Mobile Apps', desc: 'Native-quality mobile apps your customers actually keep.', items: [
-    { t: 'React Native Apps', s: 'Native mobile apps', d: 'One codebase, native feel across iOS and Android.', g: 'tablet-smartphone' },
+    { t: 'React Native Apps', s: 'Native mobile apps', d: 'One codebase, native feel across iOS and Android.', g: 'tablet-smartphone', points: ['One codebase for iOS and Android', 'Native modules where it counts', 'Push, offline and app-store delivery'] },
   ]},
   { label: 'Design & Marketing', desc: 'Design and content that make the product clear and the brand stick.', items: [
-    { t: 'UI/UX Design', s: 'User-centered design', d: 'User-centered flows, wireframes and polished interfaces.', g: 'palette' },
-    { t: 'Graphics Design', s: 'Visual brand assets', d: 'Visual brand assets, decks and social creative.', g: 'image' },
-    { t: 'Video Editing', s: 'Professional video production', d: 'Professional edits for ads, demos and launches.', g: 'video' },
+    { t: 'UI/UX Design', s: 'User-centered design', d: 'User-centered flows, wireframes and polished interfaces.', g: 'palette', points: ['Research, user flows and wireframes', 'Design systems and prototypes', 'Polished, accessible interfaces'] },
+    { t: 'Graphics Design', s: 'Visual brand assets', d: 'Visual brand assets, decks and social creative.', g: 'image', points: ['Brand assets, decks and social creative', 'Consistent visual identity', 'Export-ready for every channel'] },
+    { t: 'Video Editing', s: 'Professional video production', d: 'Professional edits for ads, demos and launches.', g: 'video', points: ['Ads, demos and launch videos', 'Motion graphics and captions', 'Optimized for each platform'] },
   ]},
 ];

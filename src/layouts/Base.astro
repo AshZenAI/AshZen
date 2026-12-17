@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import { site } from '../data/site.js';
 import { categories } from '../data/services.js';
+import SpeedInsights from '@vercel/speed-insights/astro';
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
@@ -80,5 +81,6 @@ const webSite = { '@context': 'https://schema.org', '@type': 'WebSite', name: si
     <a class="skip" href="#main">Skip to content</a>
     <slot />
     <script>import '../scripts/effects.js';</script>
+    <SpeedInsights />
   </body>
 </html>
